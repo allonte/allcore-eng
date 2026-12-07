@@ -1,121 +1,86 @@
-import { Link, useLocation } from "react-router-dom";
-import { ShoppingCart, Menu, X, Instagram } from "lucide-react";
-import { useCart } from "@/context/CartContext";
-import { useState, useEffect } from "react";
-import { cn } from "@/lib/utils";
+import { Menu, Phone, X } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const navLinks = [
-  { to: "/shop", label: "Shop" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
-  
+  { href: "#services", label: "Services" },
+  { href: "#company", label: "Company" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Header() {
-  const { totalItems } = useCart();
-  const { pathname } = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  const isHome = pathname === "/";
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const transparent = isHome && !scrolled && !mobileOpen;
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        transparent
-          ? "bg-transparent border-b border-transparent"
-          : "bg-white border-b border-border shadow-sm"
-      )}
-    >
-      <div className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className={cn(
-            "text-2xl font-light tracking-wide transition-colors",
-            transparent ? "text-white" : "text-foreground"
-          )}
-        >
-          Terra Studios
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <Link to="/" className="flex items-center gap-3" aria-label="ALLCORE Engineering Ltd home">
+          <span className="grid size-9 place-items-center bg-accent font-mono text-sm font-bold text-accent-foreground">
+            A
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-sm font-bold text-foreground">ALLCORE</span>
+            <span className="font-mono text-[10px] text-muted-foreground">ENGINEERING LTD</span>
+          </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map(link => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={cn(
-                "text-sm uppercase tracking-wider transition-colors",
-                transparent
-                  ? "text-white/80 hover:text-white"
-                  : "text-muted-foreground hover:text-foreground",
-                pathname === link.to && (transparent ? "text-white font-medium" : "text-foreground font-medium")
-              )}
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-5">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <Instagram className={cn("w-[18px] h-[18px] transition-colors", transparent ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground")} />
+        <Button
+          asChild
+          variant="outline"
+          className="hidden rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground md:inline-flex"
+        >
+          <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+            <Phone aria-hidden="true" /> 0742145267
           </a>
-          <Link to="/cart" className="relative" aria-label="Shopping cart">
-            <ShoppingCart className={cn("w-[18px] h-[18px] transition-colors", transparent ? "text-white/80 hover:text-white" : "text-muted-foreground hover:text-foreground")} />
-            {totalItems > 0 && (
-              <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-[10px] w-[18px] h-[18px] rounded-full flex items-center justify-center font-medium">
-                {totalItems}
-              </span>
-            )}
-          </Link>
-        </div>
+        </Button>
 
-        {/* Mobile */}
-        <div className="flex md:hidden items-center gap-4">
-          <Link to="/cart" className="relative" aria-label="Shopping cart">
-            <ShoppingCart className={cn("w-5 h-5 transition-colors", transparent ? "text-white" : "text-foreground")} />
-            {totalItems > 0 && (
-              <span className="absolute -top-2 -right-2 bg-accent text-accent-foreground text-[10px] w-[18px] h-[18px] rounded-full flex items-center justify-center font-medium">
-                {totalItems}
-              </span>
-            )}
-          </Link>
-          <button onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
-            {mobileOpen
-              ? <X className={cn("w-6 h-6", transparent ? "text-white" : "text-foreground")} />
-              : <Menu className={cn("w-6 h-6", transparent ? "text-white" : "text-foreground")} />
-            }
-          </button>
+        <div className="flex items-center gap-1 md:hidden">
+          <Button asChild variant="ghost" size="icon" className="rounded-none" title="Call ALLCORE">
+            <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+              <Phone aria-hidden="true" />
+            </a>
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="rounded-none"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <nav className="md:hidden border-t border-border bg-white px-6 py-6 space-y-4">
-          {navLinks.map(link => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setMobileOpen(false)}
-              className={cn(
-                "block text-sm uppercase tracking-wider text-muted-foreground",
-                pathname === link.to && "text-foreground font-medium"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+      {menuOpen && (
+        <nav className="border-t border-border bg-background px-5 py-4 sm:px-8 md:hidden" aria-label="Mobile navigation">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="py-3 text-sm text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </nav>
       )}
     </header>
