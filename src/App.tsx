@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Layout from "@/components/Layout";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import InternalWorkspace from "@/pages/InternalWorkspace";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
           </Route>
+          <Route path="/internal" element={<InternalWorkspace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

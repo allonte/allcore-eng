@@ -9,6 +9,8 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+const portalHref = "/internal";
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -37,15 +39,20 @@ export default function Header() {
           ))}
         </nav>
 
-        <Button
-          asChild
-          variant="outline"
-          className="hidden rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground md:inline-flex"
-        >
-          <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
-            <Phone aria-hidden="true" /> 0742145267
-          </a>
-        </Button>
+        <div className="hidden items-center gap-3 md:flex">
+          <Button asChild variant="ghost" className="rounded-none px-2 text-xs text-muted-foreground hover:text-primary">
+            <Link to={portalHref}>Staff portal</Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+              <Phone aria-hidden="true" /> 0742145267
+            </a>
+          </Button>
+        </div>
 
         <div className="flex items-center gap-1 md:hidden">
           <Button asChild variant="ghost" size="icon" className="rounded-none" title="Call ALLCORE">
@@ -80,6 +87,13 @@ export default function Header() {
                 {link.label}
               </a>
             ))}
+            <Link
+              to={portalHref}
+              onClick={() => setMenuOpen(false)}
+              className="border-t border-border py-3 text-sm font-semibold text-primary"
+            >
+              Staff portal
+            </Link>
           </div>
         </nav>
       )}
