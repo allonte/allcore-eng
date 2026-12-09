@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#22252c" />
+    <meta name="description" content="ALLCORE Engineering internal client and quotation workspace." />
+    <title>ALLCORE | Operations workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./workflow.css" />
+    <script type="module">
+      if (window.parent === window) {
+        window.location.replace("/internal");
+      } else {
+        window.addEventListener(
+          "message",
+          (event) => {
+            if (
+              event.source === window.parent &&
+              event.origin === window.location.origin &&
+              event.data?.type === "allcore-workspace-authorized"
+            ) {
+              import("./app.js");
+            }
+          },
+          { once: true },
+        );
+      }
+    </script>
+  </head>
+  <body><div id="root"></div></body>
+</html>

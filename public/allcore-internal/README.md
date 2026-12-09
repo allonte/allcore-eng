@@ -15,8 +15,10 @@ Open `index.html` in a modern browser, or serve this folder with any static web 
 - Browser-local persistence and JSON workspace export.
 - Message-to-quotation draft assistant: paste a client request, extract likely scope items, then review and price the draft.
 
-## Important operating note
+## Shared workspace access
 
-This is a local single-browser MVP. Records are stored in that browser's local storage and do not sync between staff. Use **Company settings → Export workspace data** for a backup. Before staff rely on it for shared or confidential records, add authenticated access, a server database, automated backups, access controls and an audit trail. Confirm applicable VAT and commercial terms with your accountant before issuing official documents.
+Open `/internal` to reach the staff sign-in. Only existing staff accounts can sign in; public registration is disabled. Client records and quotations/invoices are loaded from Lovable Cloud tables and shared among authenticated staff. The shared workspace begins empty and existing browser sample records are not imported automatically. A signed-in browser temporarily mirrors the current records in local storage for the existing workspace interface; changes are saved back to Cloud as they are made.
+
+Staff accounts must be provisioned by the project owner before staff can sign in. Use **Company settings → Export workspace data** for a manual JSON export. Confirm applicable VAT and commercial terms with your accountant before issuing official documents.
 
 The message assistant currently extracts scope locally using text rules. It is not connected to a generative AI model. A real AI integration needs a server-side provider endpoint and secret API key; do not place provider keys in browser code. Client messages should only be sent to a provider approved by the company.
