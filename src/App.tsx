@@ -7,6 +7,10 @@ import Layout from "@/components/Layout";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import InternalWorkspace from "@/pages/InternalWorkspace";
+import SoftwareSolutions from "@/pages/SoftwareSolutions";
+import BusinessManagementSystems from "@/pages/BusinessManagementSystems";
+import CrmErpPlatforms from "@/pages/CrmErpPlatforms";
+import InternalToolsPortals from "@/pages/InternalToolsPortals";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +23,10 @@ const App = () => (
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
+            <Route path="/services/software-solutions" element={<SoftwareSolutions />} />
+            <Route path="/services/business-management-systems" element={<BusinessManagementSystems />} />
+            <Route path="/services/crm-erp-platforms" element={<CrmErpPlatforms />} />
+            <Route path="/services/internal-tools-portals" element={<InternalToolsPortals />} />
           </Route>
           <Route path="/internal" element={<InternalWorkspace />} />
           <Route path="*" element={<NotFound />} />

@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Mail, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import batteryImage from "@/assets/codalink/battery-storage-installation.jpeg";
 import footwearImage from "@/assets/codalink/site-footwear.jpeg";
@@ -6,12 +7,14 @@ import gloveImage from "@/assets/codalink/site-glove-work.jpeg";
 import heroImage from "@/assets/codalink/rooftop-technician.jpeg";
 import mountingImage from "@/assets/codalink/mounting-structure.jpeg";
 import solarImage from "@/assets/codalink/solar-panel-array.jpeg";
+import { contact } from "@/lib/contact";
 
 const services = [
   {
     number: "01",
-    name: "Digital systems",
-    description: "Software & systems development",
+    name: "Software solutions",
+    description: "Business platforms, portals and integrations",
+    href: "/services/software-solutions",
   },
   {
     number: "02",
@@ -57,8 +60,8 @@ export default function Index() {
           <h1 className="text-5xl font-bold leading-none text-primary-foreground sm:text-6xl md:text-8xl">
             codalink
           </h1>
-          <p className="mt-4 font-mono text-xs uppercase text-primary-foreground sm:text-sm">
-            INNOVATION · INTEGRATION · ENGINEERING
+          <p className="mt-4 font-mono text-xs text-primary-foreground sm:text-sm">
+            Your problems, our engineering.
           </p>
           <p className="mt-4 max-w-xl text-base text-primary-foreground/90 sm:text-lg">
             Connected solutions for software, security, access and energy.
@@ -102,14 +105,24 @@ export default function Index() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
               <article key={service.name} className="group min-h-32 border border-border bg-card">
-                <div className="flex min-h-32 items-start justify-between gap-3 p-4 sm:p-5">
-                  <div>
-                    <p className="font-mono text-xs text-accent">{service.number}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-foreground">{service.name}</h3>
-                    <p className="mt-1 text-sm leading-5 text-muted-foreground">{service.description}</p>
+                {"href" in service && service.href ? (
+                  <Link to={service.href} className="flex min-h-32 items-start justify-between gap-3 p-4 sm:p-5">
+                    <div>
+                      <p className="font-mono text-xs text-accent">{service.number}</p>
+                      <h3 className="mt-2 text-lg font-semibold text-foreground">{service.name}</h3>
+                      <p className="mt-1 text-sm leading-5 text-muted-foreground">{service.description}</p>
+                    </div>
+                    <ArrowRight className="mt-1 size-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <div className="flex min-h-32 items-start justify-between gap-3 p-4 sm:p-5">
+                    <div>
+                      <p className="font-mono text-xs text-accent">{service.number}</p>
+                      <h3 className="mt-2 text-lg font-semibold text-foreground">{service.name}</h3>
+                      <p className="mt-1 text-sm leading-5 text-muted-foreground">{service.description}</p>
+                    </div>
                   </div>
-                  <ArrowRight className="mt-1 size-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                </div>
+                )}
               </article>
             ))}
           </div>
@@ -145,7 +158,7 @@ export default function Index() {
           <div>
             <p className="font-mono text-xs uppercase text-primary">codalink engineering</p>
             <h2 className="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Innovation. Integration. Engineering.
+              Your problems, our engineering.
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
@@ -161,18 +174,24 @@ export default function Index() {
             <p className="font-mono text-xs uppercase text-primary-foreground/75">Contact codalink</p>
             <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Talk to us about your next project.</h2>
             <p className="mt-3 text-base leading-6 text-primary-foreground/80">
-              Call to discuss software, security, access control, solar or electrical installations.
+              Reach out to discuss software, security, access control, solar or electrical installations.
             </p>
           </div>
-          <Button
-            asChild
-            size="lg"
-            className="w-fit rounded-none bg-accent text-accent-foreground hover:bg-accent/90"
-          >
-            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
-              0742145267 <ArrowRight aria-hidden="true" />
-            </a>
-          </Button>
+          <div className="flex flex-col items-start gap-4">
+            <Button
+              asChild
+              size="lg"
+              className="w-fit rounded-none bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+              <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message codalink on WhatsApp">
+                WhatsApp us <ArrowRight aria-hidden="true" />
+              </a>
+            </Button>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary-foreground/90">
+              <a href={contact.emailHref} className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><Mail aria-hidden="true" className="size-4" />{contact.email}</a>
+              <a href={contact.phoneHref} className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><Phone aria-hidden="true" className="size-4" />{contact.phone}</a>
+            </div>
+          </div>
         </div>
       </section>
     </>

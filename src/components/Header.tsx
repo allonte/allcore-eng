@@ -1,13 +1,14 @@
-import { Menu, Phone, X } from "lucide-react";
+import { Mail, Menu, MessageCircle, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { contact } from "@/lib/contact";
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Our work" },
-  { href: "#company", label: "Company" },
-  { href: "#contact", label: "Contact" },
+  { href: "/services/software-solutions", label: "Services" },
+  { href: "/#work", label: "Our work" },
+  { href: "/#company", label: "Company" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const portalHref = "/internal";
@@ -30,13 +31,13 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
-              href={link.href}
+              to={link.href}
               className="text-sm text-muted-foreground transition-colors hover:text-primary"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -44,21 +45,20 @@ export default function Header() {
           <Button asChild variant="ghost" className="rounded-none px-2 text-xs text-muted-foreground hover:text-primary">
             <Link to={portalHref}>Staff portal</Link>
           </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-          >
-            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
-              <Phone aria-hidden="true" /> 0742145267
+          <Button asChild variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+            <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message codalink on WhatsApp">
+              <MessageCircle aria-hidden="true" /> WhatsApp
             </a>
           </Button>
+          <a href={contact.emailHref} className="grid size-10 place-items-center border border-border text-muted-foreground transition-colors hover:text-primary" aria-label={`Email codalink at ${contact.email}`}>
+            <Mail aria-hidden="true" className="size-4" />
+          </a>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <Button asChild variant="ghost" size="icon" className="rounded-none" title="Call codalink">
-            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
-              <Phone aria-hidden="true" />
+          <Button asChild variant="ghost" size="icon" className="rounded-none" title="WhatsApp codalink">
+            <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message codalink on WhatsApp">
+              <MessageCircle aria-hidden="true" />
             </a>
           </Button>
           <Button
@@ -79,14 +79,14 @@ export default function Header() {
         <nav className="border-t border-border bg-background px-5 py-4 sm:px-8 md:hidden" aria-label="Mobile navigation">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 onClick={() => setMenuOpen(false)}
                 className="py-3 text-sm text-foreground"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
             <Link
               to={portalHref}
