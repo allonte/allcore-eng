@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const navLinks = [
   { href: "#services", label: "Services" },
+  { href: "#work", label: "Our work" },
   { href: "#company", label: "Company" },
   { href: "#contact", label: "Contact" },
 ];
@@ -17,13 +18,13 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <Link to="/" className="flex items-center gap-3" aria-label="ALLCORE Engineering Ltd home">
+        <Link to="/" className="flex items-center gap-3" aria-label="codalink home">
           <span className="grid size-9 place-items-center bg-accent font-mono text-sm font-bold text-accent-foreground">
-            A
+            c
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="text-sm font-bold text-foreground">ALLCORE</span>
-            <span className="font-mono text-[10px] text-muted-foreground">ENGINEERING LTD</span>
+            <span className="text-sm font-bold text-foreground">codalink</span>
+            <span className="font-mono text-[10px] text-muted-foreground">ENGINEERING</span>
           </span>
         </Link>
 
@@ -48,15 +49,15 @@ export default function Header() {
             variant="outline"
             className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground"
           >
-            <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
               <Phone aria-hidden="true" /> 0742145267
             </a>
           </Button>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <Button asChild variant="ghost" size="icon" className="rounded-none" title="Call ALLCORE">
-            <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+          <Button asChild variant="ghost" size="icon" className="rounded-none" title="Call codalink">
+            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
               <Phone aria-hidden="true" />
             </a>
           </Button>

@@ -227,7 +227,7 @@ export default function InternalWorkspace() {
       <main className="grid min-h-svh place-items-center bg-muted/40 px-5 py-10">
         <section className="w-full max-w-sm border border-border bg-background p-7 shadow-sm">
           <div className="mb-7 border-b border-border pb-5">
-            <p className="font-display text-sm font-bold tracking-[0.18em] text-primary">ALLCORE ENGINEERING</p>
+            <p className="font-display text-sm font-bold tracking-[0.18em] text-primary">codalink engineering</p>
             <h1 className="mt-5 text-2xl font-semibold text-foreground">Staff workspace</h1>
             <p className="mt-2 text-sm text-muted-foreground">Sign in with your invited staff account.</p>
           </div>
@@ -277,7 +277,7 @@ export default function InternalWorkspace() {
     <main className="flex min-h-svh flex-col bg-background">
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-3 sm:px-5">
         <div className="min-w-0">
-          <p className="truncate text-xs font-semibold text-foreground">ALLCORE staff workspace</p>
+          <p className="truncate text-xs font-semibold text-foreground">codalink staff workspace</p>
           <p role="status" className="truncate text-xs text-muted-foreground">{syncStatus}</p>
         </div>
         <Button variant="outline" size="sm" onClick={handleSignOut}>
@@ -287,7 +287,7 @@ export default function InternalWorkspace() {
       </header>
       <iframe
         ref={iframeRef}
-        title="ALLCORE client and document workspace"
+        title="codalink client and document workspace"
         className="h-[calc(100svh-3.5rem)] w-full border-0"
         src="/allcore-internal/workspace.html"
         onLoad={() => iframeRef.current?.contentWindow?.postMessage({ type: "allcore-workspace-authorized" }, window.location.origin)}

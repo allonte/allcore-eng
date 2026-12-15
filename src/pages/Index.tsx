@@ -1,40 +1,41 @@
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import automationImage from "@/assets/allcore/automation.jpg";
-import digitalImage from "@/assets/allcore/digital.jpg";
-import energyImage from "@/assets/allcore/energy.jpg";
-import heroImage from "@/assets/allcore/hero.jpg";
-import securityImage from "@/assets/allcore/security.jpg";
+import batteryImage from "@/assets/codalink/battery-storage-installation.jpeg";
+import footwearImage from "@/assets/codalink/site-footwear.jpeg";
+import gloveImage from "@/assets/codalink/site-glove-work.jpeg";
+import heroImage from "@/assets/codalink/rooftop-technician.jpeg";
+import mountingImage from "@/assets/codalink/mounting-structure.jpeg";
+import solarImage from "@/assets/codalink/solar-panel-array.jpeg";
 
 const services = [
   {
     number: "01",
-    name: "ALLCORE Digital",
+    name: "Digital systems",
     description: "Software & systems development",
-    image: digitalImage,
-    alt: "Engineer integrating software with an electronic controller",
   },
   {
     number: "02",
-    name: "ALLCORE Security",
+    name: "Security",
     description: "CCTV & surveillance systems",
-    image: securityImage,
-    alt: "Installer positioning a CCTV camera in a commercial space",
   },
   {
     number: "03",
-    name: "ALLCORE Automation",
+    name: "Automation",
     description: "Gate automation & access control",
-    image: automationImage,
-    alt: "Technician commissioning a motorized sliding gate",
   },
   {
     number: "04",
-    name: "ALLCORE Energy",
+    name: "Energy",
     description: "Solar & electrical installations",
-    image: energyImage,
-    alt: "Electrician commissioning a solar inverter and switchboard",
   },
+];
+
+const projectPhotos = [
+  { image: solarImage, alt: "Solar panels installed across a rooftop", title: "Solar installation" },
+  { image: batteryImage, alt: "Technician working beside a battery storage system", title: "Battery storage" },
+  { image: mountingImage, alt: "Metal support structure set into the ground", title: "Mounting structure" },
+  { image: gloveImage, alt: "Gloved hand at an active work site", title: "On-site work" },
+  { image: footwearImage, alt: "Work boots at an installation site", title: "Field work" },
 ];
 
 export default function Index() {
@@ -43,18 +44,18 @@ export default function Index() {
       <section className="relative isolate flex h-[68svh] min-h-[360px] max-h-[760px] items-end overflow-hidden bg-foreground">
         <img
           src={heroImage}
-          alt="Field engineer reviewing a commercial rooftop solar installation"
-          className="absolute inset-0 size-full object-cover object-[center_45%]"
+          alt="Field engineer working on a rooftop solar installation"
+          className="absolute inset-0 size-full object-cover object-[center_68%]"
           fetchPriority="high"
         />
         <div className="absolute inset-0 bg-foreground/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/25 to-transparent" />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-10 sm:px-8 sm:pb-14 md:pb-16 lg:px-10">
           <p className="mb-3 font-mono text-xs uppercase text-primary-foreground/80 sm:text-sm">
-            ALLCORE ENGINEERING LTD
+            codalink engineering
           </p>
           <h1 className="text-5xl font-bold leading-none text-primary-foreground sm:text-6xl md:text-8xl">
-            ALLCORE
+            codalink
           </h1>
           <p className="mt-4 font-mono text-xs uppercase text-primary-foreground sm:text-sm">
             INNOVATION · INTEGRATION · ENGINEERING
@@ -78,7 +79,7 @@ export default function Index() {
               size="lg"
               className="rounded-none border-primary-foreground/70 bg-background/5 text-primary-foreground hover:bg-background/15 hover:text-primary-foreground"
             >
-              <a href="#contact">Contact ALLCORE</a>
+              <a href="#contact">Contact codalink</a>
             </Button>
           </div>
         </div>
@@ -100,15 +101,7 @@ export default function Index() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service) => (
-              <article key={service.name} className="group overflow-hidden border border-border bg-card">
-                <div className="aspect-[4/3] overflow-hidden bg-muted">
-                  <img
-                    src={service.image}
-                    alt={service.alt}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
+              <article key={service.name} className="group min-h-32 border border-border bg-card">
                 <div className="flex min-h-32 items-start justify-between gap-3 p-4 sm:p-5">
                   <div>
                     <p className="font-mono text-xs text-accent">{service.number}</p>
@@ -123,16 +116,40 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="company" className="scroll-mt-20 bg-secondary py-14 sm:py-20">
+      <section id="work" className="scroll-mt-20 bg-secondary py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-xs uppercase text-primary">From the field</p>
+              <h2 className="mt-2 text-3xl font-semibold text-foreground sm:text-4xl">Our work</h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-base">
+              A look at installation work and equipment on site.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projectPhotos.map((photo) => (
+              <article key={photo.title} className="overflow-hidden border border-border bg-card">
+                <div className="aspect-[4/3] overflow-hidden bg-muted">
+                  <img src={photo.image} alt={photo.alt} loading="lazy" className="size-full object-cover" />
+                </div>
+                <h3 className="p-4 text-sm font-semibold text-foreground">{photo.title}</h3>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="company" className="scroll-mt-20 bg-background py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:items-center lg:px-10">
           <div>
-            <p className="font-mono text-xs uppercase text-primary">ALLCORE Engineering Ltd</p>
+            <p className="font-mono text-xs uppercase text-primary">codalink engineering</p>
             <h2 className="mt-3 text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
               Innovation. Integration. Engineering.
             </h2>
           </div>
           <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            ALLCORE brings together software and systems development, CCTV and surveillance,
+            codalink brings together software and systems development, CCTV and surveillance,
             gate automation and access control, and solar and electrical installations.
           </p>
         </div>
@@ -141,7 +158,7 @@ export default function Index() {
       <section id="contact" className="scroll-mt-20 bg-primary py-14 text-primary-foreground sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-10">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase text-primary-foreground/75">Contact ALLCORE</p>
+            <p className="font-mono text-xs uppercase text-primary-foreground/75">Contact codalink</p>
             <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">Talk to us about your next project.</h2>
             <p className="mt-3 text-base leading-6 text-primary-foreground/80">
               Call to discuss software, security, access control, solar or electrical installations.
@@ -152,7 +169,7 @@ export default function Index() {
             size="lg"
             className="w-fit rounded-none bg-accent text-accent-foreground hover:bg-accent/90"
           >
-            <a href="tel:0742145267" aria-label="Call ALLCORE at 0742145267">
+            <a href="tel:0742145267" aria-label="Call codalink at 0742145267">
               0742145267 <ArrowRight aria-hidden="true" />
             </a>
           </Button>
