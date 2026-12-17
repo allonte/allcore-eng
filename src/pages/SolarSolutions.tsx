@@ -1,4 +1,5 @@
-import { ArrowRight, Droplets, Leaf, Sun } from "lucide-react";
+import { ArrowRight, Check, Droplets, Leaf, Sun } from "lucide-react";
+import offGridDiagram from "@/assets/codalink/off-grid-solar-diagram.png";
 import solarWaterHeatingImage from "@/assets/codalink/solar-water-heating.jpg";
 import { contact } from "@/lib/contact";
 
@@ -6,6 +7,14 @@ const benefits = [
   { icon: Sun, label: "Renewable energy" },
   { icon: Droplets, label: "Solar water heating" },
   { icon: Leaf, label: "A greener footprint" },
+];
+
+const offGridBenefits = [
+  "Energy Independence with Off-Grid Solar.",
+  "Reliable Power Anywhere, Anytime.",
+  "Lower Energy Costs, No Grid Dependency.",
+  "Environmentally Friendly Off-Grid Living.",
+  "Sustainable Power in Remote Locations.",
 ];
 
 export default function SolarSolutions() {
@@ -38,6 +47,29 @@ export default function SolarSolutions() {
               <Sun className="size-4 text-brand-amber" aria-hidden="true" /> Solar water heating
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-background py-14 sm:py-20 dark:border-white/10">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-8 md:grid-cols-2 md:items-center lg:gap-12 lg:px-10">
+          <figure className="overflow-hidden rounded-3xl border border-border bg-white p-3 shadow-xl shadow-brand-navy/10 dark:border-white/10 sm:p-5">
+            <img
+              src={offGridDiagram}
+              alt="Diagram showing a home powered by rooftop solar panels and an off-grid system"
+              className="h-auto w-full object-contain"
+              loading="lazy"
+            />
+          </figure>
+          <ul className="space-y-5 sm:space-y-6">
+            {offGridBenefits.map((benefit) => (
+              <li key={benefit} className="flex items-start gap-4">
+                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border border-emerald-600 text-emerald-700 dark:border-emerald-400 dark:text-emerald-400">
+                  <Check aria-hidden="true" className="size-4" strokeWidth={2.5} />
+                </span>
+                <span className="text-lg font-semibold leading-7 text-foreground sm:text-xl">{benefit}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
