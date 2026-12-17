@@ -43,14 +43,11 @@ export default function Header() {
       ? "border-b border-transparent bg-transparent text-white shadow-none"
       : "border-b border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-brand-midnight/90"}`}>
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <div className={isHome
-          ? "absolute left-0 top-1/2 z-10 -translate-y-1/2 md:left-1/2 md:-translate-x-1/2"
-          : "flex shrink-0 items-center"}
-        >
+        <div className="flex shrink-0 items-center">
           <BrandLogo className="h-8 w-auto object-contain md:h-10" onDarkBackground={isAtHomeTop || isDarkMode} />
         </div>
 
-        <nav className={`hidden items-center gap-6 md:flex lg:gap-8 ${isHome ? "mr-auto" : ""}`} aria-label="Main navigation">
+        <nav className="ml-auto hidden items-center gap-6 md:flex lg:gap-8" aria-label="Main navigation">
           {navLinks.map((link) => (
             <Link
               key={link.href}

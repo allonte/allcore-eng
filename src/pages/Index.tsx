@@ -48,9 +48,6 @@ export default function Index() {
 
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20 md:pb-24 lg:px-10">
           <div className="max-w-4xl">
-            <p className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-brand-aqua sm:text-sm">
-              codalink engineering
-            </p>
             <h1 className="text-[clamp(4rem,12vw,9.5rem)] font-bold leading-[0.82] tracking-[-0.085em] text-white">
               <span className="text-white">Coda</span><span className="text-brand-aqua">Link</span>
             </h1>
@@ -107,7 +104,6 @@ export default function Index() {
       <section id="company" className="scroll-mt-16 bg-white py-20 sm:py-28 dark:bg-brand-midnight">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[0.85fr_1.15fr] md:items-center lg:gap-16 lg:px-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">codalink engineering</p>
             <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.05em] text-foreground sm:text-5xl dark:text-white">
               Your problems, our engineering.
             </h2>
