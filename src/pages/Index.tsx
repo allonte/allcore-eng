@@ -47,6 +47,7 @@ const services = [
     number: "04",
     name: "Energy",
     description: "Solar & electrical installations",
+    href: "/services/solar-solutions",
     icon: Sun,
     iconColor: "text-brand-amber",
   },
