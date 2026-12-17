@@ -4,14 +4,12 @@ import {
   ArrowUpRight,
   Code2,
   Mail,
-  PanelsTopLeft,
   Phone,
   ShieldCheck,
   Sun,
-  Workflow,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import HomeServices from "@/components/HomeServices";
 import batteryImage from "@/assets/codalink/battery-storage-installation.jpeg";
 import footwearImage from "@/assets/codalink/site-footwear.jpeg";
 import gloveImage from "@/assets/codalink/site-glove-work.jpeg";
@@ -19,39 +17,6 @@ import heroImage from "@/assets/codalink/rooftop-technician.jpeg";
 import mountingImage from "@/assets/codalink/mounting-structure.jpeg";
 import solarImage from "@/assets/codalink/solar-panel-array.jpeg";
 import { contact } from "@/lib/contact";
-
-const services = [
-  {
-    number: "01",
-    name: "Software solutions",
-    description: "Business platforms, portals and integrations",
-    href: "/services/software-solutions",
-    icon: PanelsTopLeft,
-    iconColor: "text-brand-aqua",
-  },
-  {
-    number: "02",
-    name: "Security",
-    description: "CCTV & surveillance systems",
-    icon: ShieldCheck,
-    iconColor: "text-brand-amber",
-  },
-  {
-    number: "03",
-    name: "Automation",
-    description: "Gate automation & access control",
-    icon: Workflow,
-    iconColor: "text-brand-aqua",
-  },
-  {
-    number: "04",
-    name: "Energy",
-    description: "Solar & electrical installations",
-    href: "/services/solar-solutions",
-    icon: Sun,
-    iconColor: "text-brand-amber",
-  },
-];
 
 const projectPhotos = [
   { image: solarImage, alt: "Solar panels installed across a rooftop", title: "Solar installation", className: "lg:col-span-7 lg:row-span-2" },
@@ -110,52 +75,7 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-16 border-t border-border bg-white py-20 sm:py-28 dark:border-white/10 dark:bg-brand-midnight">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">Our services</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl dark:text-white">Four disciplines. One company.</h2>
-            </div>
-            <p className="max-w-md text-sm leading-6 text-white/60 sm:text-base">
-              <span className="text-muted-foreground dark:text-white/60">Integrated engineering across digital systems, security, automation and energy.</span>
-            </p>
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => {
-              const Icon = service.icon;
-              const content = (
-                <>
-                  <div className="flex items-start justify-between">
-                    <span className={`grid size-12 place-items-center rounded-2xl bg-primary/10 ${service.iconColor} dark:bg-white/[0.06]`}>
-                      <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-xs tracking-wider text-muted-foreground dark:text-white/35">{service.number}</span>
-                  </div>
-                  <div className="mt-9 flex items-end justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold tracking-[-0.025em] text-foreground dark:text-white">{service.name}</h3>
-                      <p className="mt-2 text-sm leading-5 text-muted-foreground dark:text-white/55">{service.description}</p>
-                    </div>
-                    <ArrowUpRight className={`mb-1 size-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 ${service.iconColor}`} aria-hidden="true" />
-                  </div>
-                </>
-              );
-
-              return service.href ? (
-                <Link key={service.name} to={service.href} className="group min-h-[208px] rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-brand-navy/10 dark:border-white/10 dark:bg-gradient-to-br dark:from-brand-panel dark:to-brand-midnight dark:hover:border-brand-aqua/40 dark:hover:shadow-black/20 sm:p-6">
-                  {content}
-                </Link>
-              ) : (
-                <article key={service.name} className="group min-h-[208px] rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-brand-navy/10 dark:border-white/10 dark:bg-gradient-to-br dark:from-brand-panel dark:to-brand-midnight dark:hover:border-white/20 sm:p-6">
-                  {content}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <HomeServices />
 
       <section id="work" className="scroll-mt-16 border-y border-border bg-secondary/55 py-20 sm:py-28 dark:border-white/10 dark:bg-brand-panel/60">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
