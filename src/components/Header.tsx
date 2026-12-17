@@ -1,5 +1,5 @@
 import { Mail, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import BrandLogo from "@/components/BrandLogo";
 import { contact } from "@/lib/contact";
 
 const navLinks = [
-  { href: "/services/software-solutions", label: "Services" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Our work" },
   { href: "/#company", label: "Company" },
   { href: "/#contact", label: "Contact" },
@@ -18,10 +18,18 @@ const portalHref = "/internal";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const isHome = useLocation().pathname === "/";
+  const location = useLocation();
+  const isHome = location.pathname === "/";
   const { resolvedTheme, setTheme } = useTheme();
   const isDarkMode = resolvedTheme === "dark";
   const isAtHomeTop = isHome && !isScrolled;
+  const handleHashLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (location.pathname === "/" && location.hash === href.slice(1)) {
+      event.preventDefault();
+      const targetId = href.slice(href.indexOf("#") + 1);
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     const updateScrollState = () => setIsScrolled(window.scrollY > 24);
@@ -47,6 +55,7 @@ export default function Header() {
             <Link
               key={link.href}
               to={link.href}
+              onClick={(event) => handleHashLinkClick(event, link.href)}
               className={isAtHomeTop
                 ? "text-sm text-white/85 transition-colors hover:text-brand-aqua"
                 : "text-sm text-muted-foreground transition-colors hover:text-primary"}
@@ -133,7 +142,10 @@ export default function Header() {
               <Link
                 key={link.href}
                 to={link.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => {
+                  setMenuOpen(false);
+                  handleHashLinkClick(event, link.href);
+                }}
                 className={isAtHomeTop
                   ? "w-full py-3 text-right text-sm text-white/80 hover:text-brand-aqua"
                   : "w-full py-3 text-right text-sm text-foreground dark:text-white/80 dark:hover:text-brand-aqua"}
