@@ -19,6 +19,8 @@ export default {
           teal: "hsl(var(--brand-teal))",
           aqua: "hsl(var(--brand-aqua))",
           amber: "hsl(var(--brand-amber))",
+          midnight: "hsl(var(--brand-midnight))",
+          panel: "hsl(var(--brand-panel))",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

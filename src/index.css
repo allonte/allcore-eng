@@ -8,6 +8,8 @@
     --brand-teal: 172 90% 27%;
     --brand-aqua: 178 72% 45%;
     --brand-amber: 31 88% 60%;
+    --brand-midnight: 212 50% 8%;
+    --brand-panel: 212 42% 13%;
 
     --background: 0 0% 99%;
     --foreground: var(--brand-navy);
