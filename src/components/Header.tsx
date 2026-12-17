@@ -35,8 +35,11 @@ export default function Header() {
       ? "border-b border-transparent bg-transparent text-white shadow-none"
       : "border-b border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-brand-midnight/90"}`}>
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <div className={isHome ? "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2" : "flex shrink-0 items-center"}>
-          <BrandLogo className="h-10 w-auto object-contain" />
+        <div className={isHome
+          ? "absolute left-0 top-1/2 z-10 -translate-y-1/2 md:left-1/2 md:-translate-x-1/2"
+          : "flex shrink-0 items-center"}
+        >
+          <BrandLogo className="h-8 w-auto object-contain md:h-10" onDarkBackground={isAtHomeTop || isDarkMode} />
         </div>
 
         <nav className={`hidden items-center gap-6 md:flex lg:gap-8 ${isHome ? "mr-auto" : ""}`} aria-label="Main navigation">
@@ -125,13 +128,15 @@ export default function Header() {
           : "border-t border-border bg-background px-5 py-4 text-foreground dark:border-white/10 dark:bg-brand-midnight dark:text-white sm:px-8 md:hidden"}
           aria-label="Mobile navigation"
         >
-          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+          <div className="mx-auto flex max-w-7xl flex-col items-end gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={isAtHomeTop ? "py-3 text-sm text-white/80 hover:text-brand-aqua" : "py-3 text-sm text-foreground dark:text-white/80 dark:hover:text-brand-aqua"}
+                className={isAtHomeTop
+                  ? "w-full py-3 text-right text-sm text-white/80 hover:text-brand-aqua"
+                  : "w-full py-3 text-right text-sm text-foreground dark:text-white/80 dark:hover:text-brand-aqua"}
               >
                 {link.label}
               </Link>
@@ -140,8 +145,8 @@ export default function Header() {
               to={portalHref}
               onClick={() => setMenuOpen(false)}
               className={isAtHomeTop
-                ? "border-t border-white/10 py-3 text-sm font-semibold text-brand-aqua"
-                : "border-t border-border py-3 text-sm font-semibold text-primary dark:border-white/10"}
+                ? "w-full border-t border-white/10 py-3 text-right text-sm font-semibold text-brand-aqua"
+                : "w-full border-t border-border py-3 text-right text-sm font-semibold text-primary dark:border-white/10"}
             >
               Staff portal
             </Link>

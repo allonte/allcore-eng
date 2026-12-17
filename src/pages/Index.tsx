@@ -85,8 +85,8 @@ export default function Index() {
             <p className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-brand-aqua sm:text-sm">
               <span className="h-px w-8 bg-brand-aqua" />codalink engineering
             </p>
-            <h1 className="text-[clamp(4.5rem,13vw,10.5rem)] font-bold leading-[0.82] tracking-[-0.085em] text-white">
-              codalink
+            <h1 className="text-[clamp(4rem,12vw,9.5rem)] font-bold leading-[0.82] tracking-[-0.085em] text-white">
+              <span className="text-white">Coda</span><span className="text-brand-aqua">Link</span>
             </h1>
             <p className="mt-7 max-w-xl text-xl font-medium tracking-[-0.025em] text-white sm:text-2xl md:text-3xl">
               Your problems, our engineering.
