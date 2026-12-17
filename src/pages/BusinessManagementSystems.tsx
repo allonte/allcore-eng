@@ -11,7 +11,7 @@ export default function BusinessManagementSystems() {
             <Link to="/services/software-solutions" className="inline-flex items-center gap-2 text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground">
               <ArrowLeft aria-hidden="true" className="size-4" /> Software solutions
             </Link>
-            <p className="mt-12 font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground/65">01 / Business systems</p>
+            <p className="mt-12 font-mono text-xs uppercase tracking-[0.18em] text-brand-aqua">01 / Business systems</p>
             <h1 className="mt-5 max-w-2xl text-5xl font-semibold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
               Business<br />Management<br /><span className="text-accent">Systems</span>
             </h1>

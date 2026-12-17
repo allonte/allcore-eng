@@ -1,6 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import BrandLogo from "@/components/BrandLogo";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -227,7 +228,7 @@ export default function InternalWorkspace() {
       <main className="grid min-h-svh place-items-center bg-muted/40 px-5 py-10">
         <section className="w-full max-w-sm border border-border bg-background p-7 shadow-sm">
           <div className="mb-7 border-b border-border pb-5">
-            <p className="font-display text-sm font-bold tracking-[0.18em] text-primary">codalink engineering</p>
+            <BrandLogo className="h-9 w-auto object-contain" />
             <h1 className="mt-5 text-2xl font-semibold text-foreground">Staff workspace</h1>
             <p className="mt-2 text-sm text-muted-foreground">Sign in with your invited staff account.</p>
           </div>
@@ -276,9 +277,12 @@ export default function InternalWorkspace() {
   return (
     <main className="flex min-h-svh flex-col bg-background">
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-3 sm:px-5">
-        <div className="min-w-0">
-          <p className="truncate text-xs font-semibold text-foreground">codalink staff workspace</p>
-          <p role="status" className="truncate text-xs text-muted-foreground">{syncStatus}</p>
+        <div className="flex min-w-0 items-center gap-2">
+          <img src="/codalink-mark.png" alt="" className="size-7 shrink-0 object-contain" />
+          <div className="min-w-0">
+            <p className="truncate text-xs font-semibold text-foreground">codalink staff workspace</p>
+            <p role="status" className="truncate text-xs text-muted-foreground">{syncStatus}</p>
+          </div>
         </div>
         <Button variant="outline" size="sm" onClick={handleSignOut}>
           <LogOut aria-hidden="true" />

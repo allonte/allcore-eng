@@ -2,6 +2,7 @@ import { Mail, Menu, MessageCircle, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import BrandLogo from "@/components/BrandLogo";
 import { contact } from "@/lib/contact";
 
 const navLinks = [
@@ -19,15 +20,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <Link to="/" className="flex items-center gap-3" aria-label="codalink home">
-          <span className="grid size-9 place-items-center bg-accent font-mono text-sm font-bold text-accent-foreground">
-            c
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-sm font-bold text-foreground">codalink</span>
-            <span className="font-mono text-[10px] text-muted-foreground">ENGINEERING</span>
-          </span>
-        </Link>
+        <BrandLogo className="h-10 w-auto object-contain" />
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
           {navLinks.map((link) => (

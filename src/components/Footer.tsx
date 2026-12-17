@@ -1,5 +1,6 @@
 import { contact } from "@/lib/contact";
 import { Link } from "react-router-dom";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   return (
@@ -7,8 +8,9 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
-            <h2 className="text-xl font-bold">codalink</h2>
-            <p className="mt-1 font-mono text-xs text-background/65">ENGINEERING</p>
+            <div className="w-fit bg-white px-3 py-2">
+              <BrandLogo className="h-12 w-auto object-contain" />
+            </div>
             <p className="mt-4 font-mono text-xs text-background/75">
               Your problems, our engineering.
             </p>

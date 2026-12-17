@@ -5,7 +5,7 @@ import { contact } from "@/lib/contact";
 export default function InternalToolsPortals() {
   return (
     <>
-      <section className="bg-[#f6f3ec]">
+      <section className="bg-warm-bg">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-10 lg:py-24">
           <div>
             <Link to="/services/software-solutions" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary">
