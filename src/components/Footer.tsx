@@ -1,8 +1,18 @@
 import { contact } from "@/lib/contact";
-import { Link } from "react-router-dom";
+import type { MouseEvent } from "react";
+import { Link, useLocation } from "react-router-dom";
 import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
+  const location = useLocation();
+  const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const hash = href.slice(href.indexOf("#"));
+    if (location.pathname === "/" && location.hash === hash) {
+      event.preventDefault();
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <footer className="bg-foreground px-5 py-12 text-background sm:px-8 sm:py-16 lg:px-10">
       <div className="mx-auto max-w-7xl">
@@ -16,10 +26,10 @@ export default function Footer() {
 
           <div className="flex flex-col items-start gap-3">
             <p className="font-mono text-xs uppercase text-background/55">Explore</p>
-            <Link to="/services/software-solutions" className="text-sm text-background/85 transition-colors hover:text-accent">Services</Link>
-            <Link to="/#work" className="text-sm text-background/85 transition-colors hover:text-accent">Our work</Link>
-            <Link to="/#company" className="text-sm text-background/85 transition-colors hover:text-accent">Company</Link>
-            <Link to="/#contact" className="text-sm text-background/85 transition-colors hover:text-accent">Contact</Link>
+            <Link to="/#services" onClick={(event) => handleSectionClick(event, "/#services")} className="text-sm text-background/85 transition-colors hover:text-accent">Services</Link>
+            <Link to="/#work" onClick={(event) => handleSectionClick(event, "/#work")} className="text-sm text-background/85 transition-colors hover:text-accent">Our work</Link>
+            <Link to="/#company" onClick={(event) => handleSectionClick(event, "/#company")} className="text-sm text-background/85 transition-colors hover:text-accent">Company</Link>
+            <Link to="/#contact" onClick={(event) => handleSectionClick(event, "/#contact")} className="text-sm text-background/85 transition-colors hover:text-accent">Contact</Link>
           </div>
 
           <div className="flex flex-col items-start gap-3">

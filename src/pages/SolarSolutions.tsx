@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Droplets, Leaf, Sun } from "lucide-react";
 import offGridDiagram from "@/assets/codalink/off-grid-solar-diagram.png";
-import solarWaterHeatingImage from "@/assets/codalink/solar-water-heating.jpg";
+import solarWaterHeatingImage from "@/assets/codalink/solar-water-heating-collector.webp";
 import { contact } from "@/lib/contact";
 
 const benefits = [
@@ -38,7 +38,7 @@ export default function SolarSolutions() {
           <figure className="relative isolate aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted shadow-xl shadow-brand-navy/10 dark:border-white/10 sm:aspect-[1.15]">
             <img
               src={solarWaterHeatingImage}
-              alt="Codalink technician beside a rooftop solar water heating system"
+              alt="Solar water heater with rooftop collector tubes"
               className="absolute inset-0 size-full object-cover object-[center_55%]"
               fetchPriority="high"
             />

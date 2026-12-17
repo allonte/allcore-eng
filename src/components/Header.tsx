@@ -42,12 +42,12 @@ export default function Header() {
     <header className={`sticky top-0 z-50 transition-all duration-300 ${isHome ? "-mb-16" : ""} ${isAtHomeTop
       ? "border-b border-transparent bg-transparent text-white shadow-none"
       : "border-b border-border/80 bg-background/90 text-foreground shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-brand-midnight/90"}`}>
-      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="relative flex h-16 w-full items-center justify-between px-5 sm:px-8 lg:px-10">
         <div className="flex shrink-0 items-center">
           <BrandLogo className="h-8 w-auto object-contain md:h-10" onDarkBackground={isAtHomeTop || isDarkMode} />
         </div>
 
-        <nav className="ml-auto hidden items-center gap-6 md:flex lg:gap-8" aria-label="Main navigation">
+        <nav className="ml-auto hidden items-center gap-6 lg:flex lg:gap-8" aria-label="Main navigation">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -62,7 +62,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Button asChild variant="ghost" className={isHome
             ? `rounded-full px-3 text-xs ${isAtHomeTop ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`
             : "rounded-none px-2 text-xs text-muted-foreground hover:text-primary"}
@@ -97,7 +97,7 @@ export default function Header() {
           </Button>
         </div>
 
-        <div className="ml-auto flex items-center gap-1 md:hidden">
+        <div className="ml-auto flex items-center gap-1 lg:hidden">
           <Button asChild variant="ghost" size="icon" className={isAtHomeTop ? "rounded-full text-white hover:bg-white/10 hover:text-brand-aqua" : "rounded-full text-muted-foreground"} title="WhatsApp codalink">
             <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message codalink on WhatsApp">
               <MessageCircle aria-hidden="true" />
@@ -130,8 +130,8 @@ export default function Header() {
 
       {menuOpen && (
         <nav className={isAtHomeTop
-          ? "border-t border-white/10 bg-brand-midnight px-5 py-4 text-white sm:px-8 md:hidden"
-          : "border-t border-border bg-background px-5 py-4 text-foreground dark:border-white/10 dark:bg-brand-midnight dark:text-white sm:px-8 md:hidden"}
+          ? "border-t border-white/10 bg-brand-midnight px-5 py-4 text-white sm:px-8 lg:hidden"
+          : "border-t border-border bg-background px-5 py-4 text-foreground dark:border-white/10 dark:bg-brand-midnight dark:text-white sm:px-8 lg:hidden"}
           aria-label="Mobile navigation"
         >
           <div className="mx-auto flex max-w-7xl flex-col items-end gap-1">
