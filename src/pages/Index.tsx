@@ -49,7 +49,7 @@ export default function Index() {
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20 md:pb-24 lg:px-10">
           <div className="max-w-4xl">
             <p className="mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-brand-aqua sm:text-sm">
-              <span className="h-px w-8 bg-brand-aqua" />codalink engineering
+              codalink engineering
             </p>
             <h1 className="text-[clamp(4rem,12vw,9.5rem)] font-bold leading-[0.82] tracking-[-0.085em] text-white">
               <span className="text-white">Coda</span><span className="text-brand-aqua">Link</span>
