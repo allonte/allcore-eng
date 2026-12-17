@@ -35,17 +35,13 @@ export default function SolarSolutions() {
             </a>
           </div>
 
-          <figure className="group relative isolate aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted shadow-xl shadow-brand-navy/10 dark:border-white/10 sm:aspect-[1.15]">
+          <figure className="relative isolate aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-muted shadow-xl shadow-brand-navy/10 dark:border-white/10 sm:aspect-[1.15]">
             <img
               src={solarWaterHeatingImage}
               alt="Codalink technician beside a rooftop solar water heating system"
-              className="absolute inset-0 size-full object-cover object-[center_55%] transition-transform duration-700 group-hover:scale-[1.025]"
+              className="absolute inset-0 size-full object-cover object-[center_55%]"
               fetchPriority="high"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/45 via-transparent to-transparent" />
-            <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-brand-midnight/50 px-4 py-2 text-sm font-medium text-white backdrop-blur-md sm:bottom-6 sm:left-6">
-              <Sun className="size-4 text-brand-amber" aria-hidden="true" /> Solar water heating
-            </figcaption>
           </figure>
         </div>
       </section>

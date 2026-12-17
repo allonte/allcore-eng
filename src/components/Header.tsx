@@ -91,7 +91,7 @@ export default function Header() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="ml-auto flex items-center gap-1 md:hidden">
           <Button asChild variant="ghost" size="icon" className={isAtHomeTop ? "rounded-full text-white hover:bg-white/10 hover:text-brand-aqua" : "rounded-full text-muted-foreground"} title="WhatsApp codalink">
             <a href={contact.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message codalink on WhatsApp">
               <MessageCircle aria-hidden="true" />

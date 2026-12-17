@@ -8,9 +8,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
-            <div className="w-fit bg-white px-3 py-2">
-              <BrandLogo className="h-12 w-auto object-contain" />
-            </div>
+            <BrandLogo className="h-12 w-auto object-contain" onDarkBackground />
             <p className="mt-4 font-mono text-xs text-background/75">
               Your problems, our engineering.
             </p>
