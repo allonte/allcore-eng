@@ -7,10 +7,8 @@ type BrandLogoProps = {
 export default function BrandLogo({ className = "" }: BrandLogoProps) {
   return (
     <Link to="/" aria-label="codalink home" className="inline-flex shrink-0 items-center">
-      <picture>
-        <source srcSet="/codalink-logo.webp" type="image/webp" />
-        <img src="/codalink-logo.png" alt="" className={className} />
-      </picture>
+      <img src="/codalink-logo.webp" alt="" className={`${className} dark:hidden`} />
+      <img src="/codalink-logo-dark.png" alt="" className={`${className} hidden dark:block`} />
     </Link>
   );
 }

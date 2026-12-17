@@ -62,7 +62,7 @@ const projectPhotos = [
 
 export default function Index() {
   return (
-    <main className="overflow-hidden bg-brand-midnight text-white">
+    <main className="overflow-hidden bg-background text-foreground dark:bg-brand-midnight dark:text-white">
       <section className="relative isolate flex min-h-[680px] h-[92svh] max-h-[980px] items-end overflow-hidden bg-brand-midnight">
         <img
           src={heroImage}
@@ -109,15 +109,15 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-16 border-t border-white/10 bg-brand-midnight py-20 sm:py-28">
+      <section id="services" className="scroll-mt-16 border-t border-border bg-white py-20 sm:py-28 dark:border-white/10 dark:bg-brand-midnight">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">Our services</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-white sm:text-5xl">Four disciplines. One company.</h2>
+              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl dark:text-white">Four disciplines. One company.</h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-white/60 sm:text-base">
-              Integrated engineering across digital systems, security, automation and energy.
+              <span className="text-muted-foreground dark:text-white/60">Integrated engineering across digital systems, security, automation and energy.</span>
             </p>
           </div>
 
@@ -127,15 +127,15 @@ export default function Index() {
               const content = (
                 <>
                   <div className="flex items-start justify-between">
-                    <span className={`grid size-12 place-items-center rounded-2xl bg-white/[0.06] ${service.iconColor}`}>
+                    <span className={`grid size-12 place-items-center rounded-2xl bg-primary/10 ${service.iconColor} dark:bg-white/[0.06]`}>
                       <Icon className="size-5" strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs tracking-wider text-white/35">{service.number}</span>
+                    <span className="font-mono text-xs tracking-wider text-muted-foreground dark:text-white/35">{service.number}</span>
                   </div>
                   <div className="mt-9 flex items-end justify-between gap-3">
                     <div>
-                      <h3 className="text-lg font-semibold tracking-[-0.025em] text-white">{service.name}</h3>
-                      <p className="mt-2 text-sm leading-5 text-white/55">{service.description}</p>
+                      <h3 className="text-lg font-semibold tracking-[-0.025em] text-foreground dark:text-white">{service.name}</h3>
+                      <p className="mt-2 text-sm leading-5 text-muted-foreground dark:text-white/55">{service.description}</p>
                     </div>
                     <ArrowUpRight className={`mb-1 size-4 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 ${service.iconColor}`} aria-hidden="true" />
                   </div>
@@ -143,11 +143,11 @@ export default function Index() {
               );
 
               return service.href ? (
-                <Link key={service.name} to={service.href} className="group min-h-[208px] rounded-3xl border border-white/10 bg-gradient-to-br from-brand-panel to-brand-midnight p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-aqua/40 hover:shadow-xl hover:shadow-black/20 sm:p-6">
+                <Link key={service.name} to={service.href} className="group min-h-[208px] rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-brand-navy/10 dark:border-white/10 dark:bg-gradient-to-br dark:from-brand-panel dark:to-brand-midnight dark:hover:border-brand-aqua/40 dark:hover:shadow-black/20 sm:p-6">
                   {content}
                 </Link>
               ) : (
-                <article key={service.name} className="group min-h-[208px] rounded-3xl border border-white/10 bg-gradient-to-br from-brand-panel to-brand-midnight p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 sm:p-6">
+                <article key={service.name} className="group min-h-[208px] rounded-3xl border border-border bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-brand-navy/10 dark:border-white/10 dark:bg-gradient-to-br dark:from-brand-panel dark:to-brand-midnight dark:hover:border-white/20 sm:p-6">
                   {content}
                 </article>
               );
@@ -156,21 +156,21 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="work" className="scroll-mt-16 border-y border-white/10 bg-brand-panel/60 py-20 sm:py-28">
+      <section id="work" className="scroll-mt-16 border-y border-border bg-secondary/55 py-20 sm:py-28 dark:border-white/10 dark:bg-brand-panel/60">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">From the field</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-white sm:text-5xl">Our work</h2>
+              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl dark:text-white">Our work</h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-white/60 sm:text-base">
-              A look at installation work and equipment on site.
+              <span className="text-muted-foreground dark:text-white/60">A look at installation work and equipment on site.</span>
             </p>
           </div>
 
           <div className="grid auto-rows-[230px] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[250px] lg:grid-cols-12">
             {projectPhotos.map((photo) => (
-              <article key={photo.title} className={`group relative isolate overflow-hidden rounded-3xl border border-white/10 bg-brand-midnight ${photo.className}`}>
+              <article key={photo.title} className={`group relative isolate overflow-hidden rounded-3xl border border-border bg-brand-midnight shadow-sm dark:border-white/10 ${photo.className}`}>
                 <img src={photo.image} alt={photo.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/90 via-brand-midnight/5 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 sm:p-6">
@@ -183,19 +183,19 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="company" className="scroll-mt-16 bg-brand-midnight py-20 sm:py-28">
+      <section id="company" className="scroll-mt-16 bg-white py-20 sm:py-28 dark:bg-brand-midnight">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-[0.85fr_1.15fr] md:items-center lg:gap-16 lg:px-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">codalink engineering</p>
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.05em] text-white sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.05em] text-foreground sm:text-5xl dark:text-white">
               Your problems, our engineering.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
-              codalink brings together software and systems development, CCTV and surveillance,
-              gate automation and access control, and solar and electrical installations.
+              <span className="text-muted-foreground dark:text-white/65">codalink brings together software and systems development, CCTV and surveillance,
+              gate automation and access control, and solar and electrical installations.</span>
             </p>
           </div>
-          <div className="group relative aspect-[1.18] overflow-hidden rounded-[2rem] border border-white/10 bg-brand-panel">
+          <div className="group relative aspect-[1.18] overflow-hidden rounded-[2rem] border border-border bg-brand-panel shadow-xl shadow-brand-navy/10 dark:border-white/10">
             <img src={heroImage} alt="Field engineer working on a rooftop solar installation" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-midnight/35 to-transparent" />
             <span className="absolute bottom-5 right-5 grid size-12 place-items-center rounded-full border border-white/30 bg-brand-midnight/30 text-white backdrop-blur"><Sun className="size-5 text-brand-amber" aria-hidden="true" /></span>
@@ -203,16 +203,16 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-16 px-5 pb-20 sm:px-8 sm:pb-28 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-brand-teal/40 via-brand-panel to-brand-panel px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
-          <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full border border-white/10 sm:size-96" />
-          <div className="pointer-events-none absolute -right-4 -top-12 size-52 rounded-full border border-white/10 sm:size-72" />
+      <section id="contact" className="scroll-mt-16 bg-white px-5 pb-20 sm:px-8 sm:pb-28 dark:bg-brand-midnight lg:px-10">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-border bg-gradient-to-br from-primary/15 via-white to-white px-6 py-10 shadow-xl shadow-brand-navy/10 dark:border-white/10 dark:from-brand-teal/40 dark:via-brand-panel dark:to-brand-panel sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+          <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full border border-border/80 dark:border-white/10 sm:size-96" />
+          <div className="pointer-events-none absolute -right-4 -top-12 size-52 rounded-full border border-border/80 dark:border-white/10 sm:size-72" />
           <div className="relative flex flex-col gap-9 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-aqua">Contact codalink</p>
-              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-white sm:text-5xl">Talk to us about your next project.</h2>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.045em] text-foreground sm:text-5xl dark:text-white">Talk to us about your next project.</h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-white/65 sm:text-lg">
-                Reach out to discuss software, security, access control, solar or electrical installations.
+                <span className="text-muted-foreground dark:text-white/65">Reach out to discuss software, security, access control, solar or electrical installations.</span>
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-start gap-5">
@@ -221,9 +221,9 @@ export default function Index() {
                   WhatsApp us <ArrowRight aria-hidden="true" />
                 </a>
               </Button>
-              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80">
-                <a href={contact.emailHref} className="inline-flex items-center gap-2 transition-colors hover:text-brand-aqua"><Mail aria-hidden="true" className="size-4" />{contact.email}</a>
-                <a href={contact.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-brand-aqua"><Phone aria-hidden="true" className="size-4" />{contact.phone}</a>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground dark:text-white/80">
+                <a href={contact.emailHref} className="inline-flex items-center gap-2 transition-colors hover:text-primary dark:hover:text-brand-aqua"><Mail aria-hidden="true" className="size-4" />{contact.email}</a>
+                <a href={contact.phoneHref} className="inline-flex items-center gap-2 transition-colors hover:text-primary dark:hover:text-brand-aqua"><Phone aria-hidden="true" className="size-4" />{contact.phone}</a>
               </div>
             </div>
           </div>
