@@ -1,6 +1,9 @@
 import { ArrowRight, ArrowUpRight, Blocks, BriefcaseBusiness, PanelsTopLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { contact } from "@/lib/contact";
+import businessSystemsImage from "@/assets/codalink/software-development-setup.webp";
+import crmErpImage from "@/assets/codalink/software-development-workstation.webp";
+import internalToolsImage from "@/assets/codalink/software-development-code.webp";
 
 const services = [
   {
@@ -9,6 +12,8 @@ const services = [
     description: "Systems designed around your organization's unique needs.",
     href: "/services/business-management-systems",
     icon: BriefcaseBusiness,
+    image: businessSystemsImage,
+    imageAlt: "Software development setup with code on screens",
   },
   {
     number: "02",
@@ -16,6 +21,8 @@ const services = [
     description: "Customer and business platforms, connected to your operations.",
     href: "/services/crm-erp-platforms",
     icon: Blocks,
+    image: crmErpImage,
+    imageAlt: "Developer workstation displaying source code",
   },
   {
     number: "03",
@@ -23,6 +30,8 @@ const services = [
     description: "Internal tools, customer portals, and integrations.",
     href: "/services/internal-tools-portals",
     icon: PanelsTopLeft,
+    image: internalToolsImage,
+    imageAlt: "Computer screens used for software development",
   },
 ];
 
@@ -69,22 +78,27 @@ export default function SoftwareSolutions() {
           </div>
 
           <div className="grid gap-4 lg:grid-cols-3">
-            {services.map(({ number, title, description, href, icon: Icon }) => (
+            {services.map(({ number, title, description, href, icon: Icon, image, imageAlt }) => (
               <Link
                 key={href}
                 to={href}
-                className="group flex min-h-64 flex-col justify-between border border-border bg-card p-6 transition-colors hover:border-primary/50 hover:bg-secondary sm:p-7"
+                className="group overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-primary/50 hover:bg-secondary"
               >
-                <div className="flex items-start justify-between">
-                  <span className="font-mono text-xs text-accent">{number} / SOFTWARE</span>
-                  <Icon aria-hidden="true" className="size-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="max-w-xs text-2xl font-semibold leading-tight text-foreground">{title}</h3>
-                  <p className="mt-3 max-w-sm leading-6 text-muted-foreground">{description}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-                    View service <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
+                <figure className="aspect-[1.3] overflow-hidden bg-brand-midnight">
+                  <img src={image} alt={imageAlt} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </figure>
+                <div className="flex min-h-64 flex-col justify-between p-6 sm:p-7">
+                  <div className="flex items-start justify-between">
+                    <span className="font-mono text-xs text-accent">{number} / SOFTWARE</span>
+                    <Icon aria-hidden="true" className="size-5 text-primary" />
+                  </div>
+                  <div className="mt-8">
+                    <h3 className="max-w-xs text-2xl font-semibold leading-tight text-foreground">{title}</h3>
+                    <p className="mt-3 max-w-sm leading-6 text-muted-foreground">{description}</p>
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                      View service <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
                 </div>
               </Link>
             ))}

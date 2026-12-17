@@ -1,13 +1,11 @@
-import {
-  ArrowUpRight,
-  Code2,
-  PanelsTopLeft,
-  ShieldCheck,
-  Sun,
-  Workflow,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import automationImage from "@/assets/codalink/automation-gate.webp";
+import cctvImage from "@/assets/codalink/cctv-surveillance.webp";
 import solarImage from "@/assets/codalink/solar-panel-array.jpeg";
+import softwareSetupImage from "@/assets/codalink/software-development-setup.webp";
+import softwareWorkstationImage from "@/assets/codalink/software-development-workstation.webp";
+import softwareCodeImage from "@/assets/codalink/software-development-code.webp";
 
 const services = [
   {
@@ -15,16 +13,13 @@ const services = [
     name: "Software solutions",
     description: "Business platforms, portals and integrations",
     href: "/services/software-solutions",
-    icon: PanelsTopLeft,
-    symbol: Code2,
     visual: "software",
   },
   {
     number: "02",
-    name: "Security",
+    name: "CCTV & surveillance",
     description: "CCTV & surveillance systems",
     href: "/services/security-solutions",
-    icon: ShieldCheck,
     visual: "security",
   },
   {
@@ -32,7 +27,6 @@ const services = [
     name: "Automation",
     description: "Gate automation & access control",
     href: "/services/automation-solutions",
-    icon: Workflow,
     visual: "automation",
   },
   {
@@ -40,58 +34,62 @@ const services = [
     name: "Energy",
     description: "Solar & electrical installations",
     href: "/services/solar-solutions",
-    icon: Sun,
     visual: "energy",
   },
 ] as const;
 
 function ServiceArtwork({ service }: { service: (typeof services)[number] }) {
+  if (service.visual === "software") {
+    return (
+      <div className="absolute inset-0 grid grid-cols-[1.15fr_0.85fr] gap-1 bg-brand-midnight">
+        <img
+          src={softwareSetupImage}
+          alt="Software development setup with code on screens"
+          loading="lazy"
+          className="size-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <div className="grid min-h-0 grid-rows-2 gap-1 overflow-hidden">
+          <img
+            src={softwareWorkstationImage}
+            alt="Developer workstation displaying source code"
+            loading="lazy"
+            className="size-full min-h-0 object-cover object-center"
+          />
+          <img
+            src={softwareCodeImage}
+            alt="Computer screens used for software development"
+            loading="lazy"
+            className="size-full min-h-0 object-cover object-center"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const photo = {
+    security: { src: cctvImage, alt: "Two CCTV cameras mounted on a security pole", position: "object-[center_28%]" },
+    automation: { src: automationImage, alt: "Sliding gate with an automatic gate motor", position: "object-[center_60%]" },
+    energy: { src: solarImage, alt: "Solar panels installed across a rooftop", position: "object-center" },
+  }[service.visual];
+
   if (service.visual === "energy") {
     return (
       <img
-        src={solarImage}
-        alt="Solar panels installed across a rooftop"
+        src={photo.src}
+        alt={photo.alt}
         loading="lazy"
-        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        className={`absolute inset-0 size-full object-cover ${photo.position} transition-transform duration-700 group-hover:scale-[1.03]`}
       />
     );
   }
 
-  const Icon = service.icon;
-  const AccentIcon = "symbol" in service ? service.symbol : service.icon;
-  const artStyle = {
-    software: {
-      surface: "from-brand-navy via-[#112a40] to-brand-teal/80",
-      accent: "text-brand-aqua",
-      tile: "border-brand-aqua/25 bg-brand-midnight/40",
-    },
-    security: {
-      surface: "from-brand-midnight via-[#10263a] to-[#155c65]",
-      accent: "text-brand-amber",
-      tile: "border-brand-amber/25 bg-brand-midnight/40",
-    },
-    automation: {
-      surface: "from-[#0b1b2b] via-[#133d4d] to-brand-teal",
-      accent: "text-brand-aqua",
-      tile: "border-brand-aqua/25 bg-brand-midnight/40",
-    },
-  }[service.visual];
-
   return (
-    <div className={`absolute inset-0 grid place-items-center overflow-hidden bg-gradient-to-br ${artStyle.surface}`} aria-hidden="true">
-      <div className="absolute -left-16 -top-16 size-64 rounded-full border border-white/10" />
-      <div className="absolute -left-4 -top-4 size-40 rounded-full border border-white/10" />
-      <div className="absolute -bottom-24 -right-12 size-72 rounded-full border border-white/10" />
-      <div className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.16)_1px,transparent_1px)] [background-size:44px_44px]" />
-      <div className="relative flex items-center gap-4 sm:gap-6">
-        <span className={`grid size-24 place-items-center rounded-[1.75rem] border shadow-2xl shadow-black/20 backdrop-blur-sm sm:size-32 ${artStyle.tile} ${artStyle.accent}`}>
-          <Icon className="size-11 sm:size-14" strokeWidth={1.4} />
-        </span>
-        <span className={`grid size-14 place-items-center rounded-2xl border shadow-xl backdrop-blur-sm sm:size-16 ${artStyle.tile} ${artStyle.accent}`}>
-          <AccentIcon className="size-6 sm:size-7" strokeWidth={1.6} />
-        </span>
-      </div>
-    </div>
+    <img
+      src={photo.src}
+      alt={photo.alt}
+      loading="lazy"
+      className={`absolute inset-0 size-full object-cover ${photo.position} transition-transform duration-700 group-hover:scale-[1.03]`}
+    />
   );
 }
 

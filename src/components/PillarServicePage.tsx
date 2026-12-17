@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { contact } from "@/lib/contact";
 
@@ -7,20 +6,21 @@ type PillarServicePageProps = {
   eyebrow: string;
   description: string;
   number: string;
-  icon: LucideIcon;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
   accent: "aqua" | "amber";
 };
 
-export default function PillarServicePage({ title, eyebrow, description, number, icon: Icon, accent }: PillarServicePageProps) {
+export default function PillarServicePage({ title, eyebrow, description, number, image, imageAlt, imagePosition = "object-center", accent }: PillarServicePageProps) {
   const accentClass = accent === "amber" ? "text-brand-amber" : "text-brand-aqua";
-  const accentBorder = accent === "amber" ? "border-brand-amber/30" : "border-brand-aqua/30";
 
   return (
     <div className="bg-white text-brand-navy dark:bg-brand-midnight dark:text-white">
       <section className="border-b border-brand-navy/10 dark:border-white/10">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 sm:py-20 md:grid-cols-2 md:items-center lg:gap-16 lg:px-10 lg:py-24">
           <div>
-            <p className={`text-xs font-semibold uppercase tracking-[0.24em] ${accentClass}`}>{eyebrow} · codalink</p>
+            <p className={`text-xs font-semibold uppercase tracking-[0.24em] ${accentClass}`}>{eyebrow} · codalink / {number}</p>
             <h1 className="mt-5 text-5xl font-semibold leading-[0.98] tracking-[-0.06em] sm:text-6xl lg:text-7xl">{title}</h1>
             <p className="mt-6 max-w-xl text-xl leading-8 text-muted-foreground dark:text-white/65">{description}</p>
             <a href={contact.emailHref} className="mt-8 inline-flex items-center gap-3 font-semibold text-brand-teal transition-colors hover:text-brand-amber dark:text-brand-aqua">
@@ -28,18 +28,9 @@ export default function PillarServicePage({ title, eyebrow, description, number,
             </a>
           </div>
 
-          <div className="relative isolate flex aspect-[1.1] items-center justify-center overflow-hidden rounded-[2rem] border border-brand-navy/10 bg-gradient-to-br from-brand-midnight via-[#11283b] to-brand-teal shadow-xl shadow-brand-navy/10 dark:border-white/10">
-            <div aria-hidden="true" className="absolute -left-16 -top-16 size-64 rounded-full border border-white/10" />
-            <div aria-hidden="true" className="absolute -left-4 -top-4 size-40 rounded-full border border-white/10" />
-            <div aria-hidden="true" className="absolute -bottom-24 -right-12 size-72 rounded-full border border-white/10" />
-            <span className={`relative grid size-36 place-items-center rounded-[2rem] border bg-brand-midnight/45 shadow-2xl shadow-black/25 backdrop-blur-sm sm:size-44 ${accentBorder} ${accentClass}`}>
-              <Icon className="size-16 sm:size-20" strokeWidth={1.35} aria-hidden="true" />
-            </span>
-            <span aria-hidden="true" className="absolute -bottom-10 right-4 font-mono text-[10rem] font-semibold leading-none tracking-[-0.09em] text-white/[0.08] sm:-bottom-14 sm:right-7 sm:text-[13rem]">{number}</span>
-            <span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full border border-white/20 bg-brand-midnight/35 text-white/75 backdrop-blur-sm">
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </span>
-          </div>
+          <figure className="relative aspect-[1.1] overflow-hidden rounded-[2rem] border border-brand-navy/10 bg-brand-panel shadow-xl shadow-brand-navy/10 dark:border-white/10">
+            <img src={image} alt={imageAlt} className={`size-full object-cover ${imagePosition}`} fetchPriority="high" />
+          </figure>
         </div>
       </section>
 

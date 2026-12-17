@@ -1,14 +1,16 @@
-import { ShieldCheck } from "lucide-react";
 import PillarServicePage from "@/components/PillarServicePage";
+import cctvImage from "@/assets/codalink/cctv-surveillance.webp";
 
 export default function SecuritySolutions() {
   return (
     <PillarServicePage
-      title="Security"
+      title="CCTV & surveillance"
       eyebrow="Security solutions"
       description="CCTV & surveillance systems"
       number="02"
-      icon={ShieldCheck}
+      image={cctvImage}
+      imageAlt="Two CCTV cameras mounted on a security pole"
+      imagePosition="object-[center_28%]"
       accent="amber"
     />
   );
