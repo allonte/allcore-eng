@@ -75,6 +75,8 @@ export default function InternalWorkspace() {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [syncStatus, setSyncStatus] = useState("Connected to Cloud");
   const [authMessage, setAuthMessage] = useState("");
+  const [authMode, setAuthMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [authMessageType, setAuthMessageType] = useState<"error" | "status">("error");
   const [pending, setPending] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const baselineRef = useRef({ clients: new Map<string, string>(), documents: new Map<string, string>() });
@@ -189,12 +191,48 @@ export default function InternalWorkspace() {
     event.preventDefault();
     setPending(true);
     setAuthMessage("");
+    setAuthMessageType("error");
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") ?? "").trim();
     const password = String(form.get("password") ?? "");
 
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) setAuthMessage(error.message);
+    setPending(false);
+  };
+
+  const handleSignUp = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setPending(true);
+    setAuthMessage("");
+    setAuthMessageType("error");
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get("email") ?? "").trim();
+    const password = String(form.get("password") ?? "");
+    const confirmPassword = String(form.get("confirmPassword") ?? "");
+
+    if (password !== confirmPassword) {
+      setAuthMessage("The passwords do not match.");
+      setPending(false);
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${window.location.origin}/internal` },
+    });
+
+    if (error) {
+      setAuthMessage(error.message);
+    } else if (data.session) {
+      setAuthMessageType("status");
+      setAuthMessage("Your account is ready. Opening the staff workspace…");
+    } else {
+      setAuthMessageType("status");
+      setAuthMessage("Account created. Check your email to confirm your address, then sign in.");
+    }
+
     setPending(false);
   };
 
@@ -206,6 +244,7 @@ export default function InternalWorkspace() {
     }
 
     setPending(true);
+    setAuthMessageType("error");
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/internal`,
     });
@@ -230,28 +269,60 @@ export default function InternalWorkspace() {
           <div className="mb-7 border-b border-border pb-5">
             <BrandLogo className="h-9 w-auto object-contain" />
             <h1 className="mt-5 text-2xl font-semibold text-foreground">Staff workspace</h1>
-            <p className="mt-2 text-sm text-muted-foreground">Sign in with your invited staff account.</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {authMode === "sign-in" ? "Sign in with your staff account." : "Create an account to access the staff workspace."}
+            </p>
           </div>
-          <form id="staff-sign-in" className="space-y-4" onSubmit={handleSignIn}>
-            <div className="space-y-2">
-              <Label htmlFor="staff-email">Email address</Label>
-              <Input id="staff-email" name="email" type="email" autoComplete="username" required />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="staff-password">Password</Label>
-              <Input id="staff-password" name="password" type="password" autoComplete="current-password" required />
-            </div>
-            {authMessage && <p role="alert" className="text-sm text-destructive">{authMessage}</p>}
-            <Button className="w-full" type="submit" disabled={pending}>
-              {pending ? "Please wait…" : "Sign in"}
-            </Button>
-            <Button className="w-full" type="button" variant="ghost" onClick={handlePasswordReset} disabled={pending}>
-              Reset password
-            </Button>
-          </form>
-          <p className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
-            Access is limited to staff accounts. Public registration is disabled.
-          </p>
+          {authMode === "sign-in" ? (
+            <form id="staff-sign-in" className="space-y-4" onSubmit={handleSignIn}>
+              <div className="space-y-2">
+                <Label htmlFor="staff-email">Email address</Label>
+                <Input id="staff-email" name="email" type="email" autoComplete="username" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="staff-password">Password</Label>
+                <Input id="staff-password" name="password" type="password" autoComplete="current-password" required />
+              </div>
+              {authMessage && <p role={authMessageType} className={`text-sm ${authMessageType === "error" ? "text-destructive" : "text-primary"}`}>{authMessage}</p>}
+              <Button className="w-full" type="submit" disabled={pending}>
+                {pending ? "Please wait…" : "Sign in"}
+              </Button>
+              <Button className="w-full" type="button" variant="ghost" onClick={handlePasswordReset} disabled={pending}>
+                Reset password
+              </Button>
+              <p className="pt-2 text-center text-sm text-muted-foreground">
+                New to the staff workspace?{" "}
+                <button type="button" className="font-semibold text-primary underline-offset-4 hover:underline" onClick={() => { setAuthMessage(""); setAuthMode("sign-up"); }}>
+                  Create account
+                </button>
+              </p>
+            </form>
+          ) : (
+            <form className="space-y-4" onSubmit={handleSignUp}>
+              <div className="space-y-2">
+                <Label htmlFor="staff-signup-email">Email address</Label>
+                <Input id="staff-signup-email" name="email" type="email" autoComplete="email" required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="staff-signup-password">Password</Label>
+                <Input id="staff-signup-password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="staff-confirm-password">Confirm password</Label>
+                <Input id="staff-confirm-password" name="confirmPassword" type="password" autoComplete="new-password" minLength={8} required />
+              </div>
+              {authMessage && <p role={authMessageType} className={`text-sm ${authMessageType === "error" ? "text-destructive" : "text-primary"}`}>{authMessage}</p>}
+              <Button className="w-full" type="submit" disabled={pending}>
+                {pending ? "Please wait…" : "Create account"}
+              </Button>
+              <p className="pt-2 text-center text-sm text-muted-foreground">
+                Already have an account?{" "}
+                <button type="button" className="font-semibold text-primary underline-offset-4 hover:underline" onClick={() => { setAuthMessage(""); setAuthMode("sign-in"); }}>
+                  Sign in
+                </button>
+              </p>
+            </form>
+          )}
         </section>
       </main>
     );
